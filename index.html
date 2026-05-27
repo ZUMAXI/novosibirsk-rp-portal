@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NOVOSIBIRSK RP Government Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:
+linear-gradient(rgba(5,10,20,0.88), rgba(5,10,20,0.92)),
+url('СЮДА_ВСТАВЬ_ФОН');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+/* Боковые картинки */
+
+.side-image{
+position:fixed;
+top:50%;
+transform:translateY(-50%);
+width:280px;
+height:700px;
+background-size:cover;
+background-position:center;
+border-radius:20px;
+opacity:0.18;
+filter:blur(0.5px);
+pointer-events:none;
+z-index:0;
+}
+
+.left-image{
+left:30px;
+background-image:url('ССЫЛКА_НА_ЛЕВОЕ_ИЗОБРАЖЕНИЕ');
+}
+
+.right-image{
+right:30px;
+background-image:url('ССЫЛКА_НА_ПРАВОЕ_ИЗОБРАЖЕНИЕ');
+}
+
+/* Верхняя панель */
+
+.header{
+width:100%;
+padding:28px;
+text-align:center;
+backdrop-filter:blur(15px);
+background:rgba(10,20,35,0.55);
+border-bottom:1px solid rgba(255,255,255,0.08);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.header h1{
+font-size:38px;
+font-weight:700;
+letter-spacing:1px;
+margin-bottom:6px;
+}
+
+.header p{
+color:#9db8ff;
+font-size:15px;
+}
+
+/* Контейнер */
+
+.container{
+position:relative;
+z-index:2;
+max-width:760px;
+margin:auto;
+margin-top:50px;
+margin-bottom:50px;
+
+background:rgba(18,28,45,0.72);
+
+backdrop-filter:blur(22px);
+
+border:1px solid rgba(255,255,255,0.08);
+
+border-radius:28px;
+
+padding:35px;
+
+box-shadow:
+0 0 40px rgba(0,0,0,0.45),
+0 0 80px rgba(88,101,242,0.08);
+
+animation:fade 0.7s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* Секции */
+
+.section{
+margin-bottom:24px;
+}
+
+.section-title{
+margin-bottom:10px;
+font-size:16px;
+font-weight:600;
+color:#a7bcff;
+}
+
+/* Поля */
+
+input,
+textarea{
+
+width:100%;
+
+background:rgba(7,14,24,0.85);
+
+border:1px solid rgba(255,255,255,0.05);
+
+border-radius:14px;
+
+padding:15px;
+
+color:white;
+
+font-size:15px;
+
+transition:0.25s;
+}
+
+textarea{
+resize:none;
+height:140px;
+}
+
+input:focus,
+textarea:focus{
+
+outline:none;
+
+border-color:#5865F2;
+
+box-shadow:
+0 0 0 4px rgba(88,101,242,0.15);
+
+}
+
+/* Кнопка */
+
+button{
+
+width:100%;
+
+padding:16px;
+
+border:none;
+
+border-radius:16px;
+
+font-size:16px;
+
+font-weight:600;
+
+cursor:pointer;
+
+background:linear-gradient(135deg,#5865F2,#7d88ff);
+
+color:white;
+
+transition:0.25s;
+
+box-shadow:
+0 10px 30px rgba(88,101,242,0.35);
+
+}
+
+button:hover{
+
+transform:translateY(-2px);
+
+box-shadow:
+0 15px 40px rgba(88,101,242,0.45);
+
+}
+
+/* Нижний текст */
+
+.footer{
+text-align:center;
+padding:20px;
+color:rgba(255,255,255,0.35);
+font-size:13px;
+}
+
+/* Телефон */
+
+@media(max-width:1200px){
+
+.side-image{
+display:none;
+}
+
+}
+
+@media(max-width:768px){
+
+.container{
+margin:20px;
+padding:25px;
+}
+
+.header h1{
+font-size:28px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Боковые изображения -->
+
+<div class="side-image left-image"></div>
+<div class="side-image right-image"></div>
+
+<!-- Header -->
+
+<div class="header">
+
+<h1>NOVOSIBIRSK RP</h1>
+
+<p>Government Portal • Система отчётов государственных структур</p>
+
+</div>
+
+<!-- Форма -->
+
+<div class="container">
+
+<div class="section">
+<div class="section-title">🧑‍💼 Кто подаёт отчёт</div>
+<input id="reporter" placeholder="Ваш игровой ник">
+</div>
+
+<div class="section">
+<div class="section-title">👤 Ник нарушителя</div>
+<input id="player" placeholder="Введите ник">
+</div>
+
+<div class="section">
+<div class="section-title">🛡️ Организация</div>
+<input id="org" placeholder="ФСБ / ДПС / СОБР">
+</div>
+
+<div class="section">
+<div class="section-title">📌 Описание ситуации</div>
+<textarea id="situation" placeholder="Подробно опишите ситуацию..."></textarea>
+</div>
+
+<div class="section">
+<div class="section-title">⚠️ Нарушения</div>
+<textarea id="rules" placeholder="Какие правила были нарушены"></textarea>
+</div>
+
+<div class="section">
+<div class="section-title">🎥 Ссылка на видео</div>
+<input id="video" placeholder="YouTube / Medal / Streamable">
+</div>
+
+<div class="section">
+<div class="section-title">📸 Скриншоты</div>
+<textarea id="screens" placeholder="Ссылка на изображения"></textarea>
+</div>
+
+<button onclick="sendReport()">📨 Отправить отчёт</button>
+
+</div>
+
+<div class="footer">
+NOVOSIBIRSK RP Government System © 2026
+</div>
+
+<script>
+
+function sendReport(){
+
+const data = {
+
+content:"📄 Новый отчёт NOVOSIBIRSK RP",
+
+embeds:[{
+
+title:"🚨 Government Report",
+
+color:3447003,
+
+fields:[
+
+{
+name:"🧑‍💼 Кто подал отчёт",
+value:document.getElementById("reporter").value || "Не указано"
+},
+
+{
+name:"👤 Нарушитель",
+value:document.getElementById("player").value || "Не указано"
+},
+
+{
+name:"🛡️ Организация",
+value:document.getElementById("org").value || "Не указано"
+},
+
+{
+name:"📌 Ситуация",
+value:document.getElementById("situation").value || "Не указано"
+},
+
+{
+name:"⚠️ Нарушения",
+value:document.getElementById("rules").value || "Не указано"
+},
+
+{
+name:"🎥 Видео",
+value:document.getElementById("video").value || "Нет"
+},
+
+{
+name:"📸 Скриншоты",
+value:document.getElementById("screens").value || "Нет"
+}
+
+]
+
+}]
+
+};
+
+fetch("https://discord.com/api/webhooks/1509246764375347400/1C_KcN7kGLNO0Mmit8uXVLFbVmzPBJnNUUCiuhcFO_4F2AK9Cog-3BbCbpPfGUKKtEAa",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify(data)
+
+});
+
+alert("✅ Отчёт успешно отправлен!");
+
+}
+
+</script>
+
+</body>
+</html>
